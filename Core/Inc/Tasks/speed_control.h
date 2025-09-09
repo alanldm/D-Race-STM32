@@ -12,6 +12,5 @@
 extern TIM_HandleTypeDef htim1;
 
 void speed_control(void* pvParameters);
-long map(long x, long in_min, long in_max, long out_min, long out_max);
 
 #endif /* INC_TASKS_SPEED_CONTROL_H_ */
