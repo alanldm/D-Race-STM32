@@ -8,6 +8,11 @@
 #ifndef INC_TASKS_DIRECTION_CONTROL_H_
 #define INC_TASKS_DIRECTION_CONTROL_H_
 
+#define SERVO_CENTER_VALUE 3000
+
+#include "stm32l4xx_hal.h"
+#include "common_functions.h"
+
 extern TIM_HandleTypeDef htim2;
 
 void direction_control(void* pvParameters);

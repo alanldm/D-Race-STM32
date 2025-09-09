@@ -1,0 +1,15 @@
+/*
+ * common_functions.c
+ *
+ *  Created on: Sep 9, 2025
+ *      Author: Gabriel ROBERTO LIMA
+ */
+
+
+/*Mapping function*/
+long map(long x, long in_min, long in_max, long out_min, long out_max) {
+    //Avoids division by 0
+	if (in_max == in_min) return out_min;
+
+    return (x - in_min) * (out_max - out_min) / (in_max - in_min) + out_min;
+}
