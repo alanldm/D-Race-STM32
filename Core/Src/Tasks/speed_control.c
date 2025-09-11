@@ -14,6 +14,7 @@ void speed_control(void* pvParameters){
 	uint16_t increment = 128;
 	uint16_t motor_max = 4000;
 	uint16_t motor_min = 3000;
+	float speed = 0;
 
 	HAL_TIM_PWM_Start(&htim1, TIM_CHANNEL_3);
 
@@ -23,6 +24,7 @@ void speed_control(void* pvParameters){
 
 	while(1){
 		//Converts analog values into values between servo min and max values;
+		xQueueReceive(speed_queue, &speed, portMAX_DELAY);
 		uint16_t duty_cycle = map(speed_trigger, 0, 1023, motor_min, motor_max);
 
 		TIM1->CCR3 = 3150;
@@ -30,6 +32,6 @@ void speed_control(void* pvParameters){
 		//Increments values to increase motor speed. For tests only
 		speed_trigger += increment;
 		if(speed_trigger >= 1023) speed_trigger = 0;
-
+		vTaskDelay(10);
 	}
 }

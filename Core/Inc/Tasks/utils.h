@@ -8,7 +8,13 @@
 #ifndef INC_TASKS_UTILS_H_
 #define INC_TASKS_UTILS_H_
 
-#include <FreeRTOSConfig.h>
+#include "FreeRTOS.h"
+#include "queue.h"
+
+/*COMMON OBJECTS AND VARIABLES*/
+extern QueueHandle_t data_queue;
+extern QueueHandle_t speed_queue;
+extern QueueHandle_t direction_queue;
 
 /*COMMON STRUCTS*/
 
