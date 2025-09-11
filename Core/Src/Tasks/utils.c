@@ -8,6 +8,8 @@
 #include "utils.h"
 
 QueueHandle_t data_queue;
+QueueHandle_t speed_queue;
+QueueHandle_t direction_queue;
 
 /*Mapping function*/
 long map(long x, long in_min, long in_max, long out_min, long out_max) {

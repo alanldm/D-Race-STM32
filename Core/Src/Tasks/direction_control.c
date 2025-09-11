@@ -13,9 +13,12 @@ void direction_control(void* pvParameters){
 	uint16_t increment = 256;
 	uint16_t servo_max = 3400;
 	uint16_t servo_min = 2600;
+	float direction = 0;
 
 	HAL_TIM_PWM_Start(&htim2, TIM_CHANNEL_2);
 	while(1){
+
+		xQueueReceive(direction_queue, &direction, portMAX_DELAY);
 		//Converts analog values into values between servo min and max values;
 		uint16_t duty_cycle = map(analog_value, 1, 1024, servo_min, servo_max);
 

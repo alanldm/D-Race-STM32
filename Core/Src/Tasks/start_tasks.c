@@ -17,6 +17,9 @@ void start_tasks(void){
 	/*MESSAGE QUEUES*/
 	// spi_communication to decode task
 	data_queue = xQueueCreate(1, sizeof(dataFrame_t));
+	speed_queue = xQueueCreate(1, sizeof(float));
+	direction_queue = xQueueCreate(1, sizeof(float));
+
 	//!todo: include queue creation verification
 
 	/*TASKS*/

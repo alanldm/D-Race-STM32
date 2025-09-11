@@ -13,6 +13,8 @@
 
 /*COMMON OBJECTS AND VARIABLES*/
 extern QueueHandle_t data_queue;
+extern QueueHandle_t speed_queue;
+extern QueueHandle_t direction_queue;
 
 /*COMMON STRUCTS*/
 
