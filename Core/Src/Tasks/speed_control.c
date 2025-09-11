@@ -25,12 +25,11 @@ void speed_control(void* pvParameters){
 		//Converts analog values into values between servo min and max values;
 		uint16_t duty_cycle = map(speed_trigger, 0, 1023, motor_min, motor_max);
 
-		TIM1->CCR3 = duty_cycle;
+		TIM1->CCR3 = 3150;
 
 		//Increments values to increase motor speed. For tests only
 		speed_trigger += increment;
 		if(speed_trigger >= 1023) speed_trigger = 0;
 
-		vTaskDelay(1000);
 	}
 }

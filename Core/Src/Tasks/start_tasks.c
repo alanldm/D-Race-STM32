@@ -6,7 +6,6 @@
  */
 #include "start_tasks.h"
 
-
 void start_tasks(void){
 //	xTaskCreate(print_uart,					/* Function that implements the task. */
 //				"UART Debug",	     		/* Text name for the task. */
@@ -20,4 +19,7 @@ void start_tasks(void){
 
 	//Speed Control Task
 	xTaskCreate(speed_control, "Speed Control", configMINIMAL_STACK_SIZE, NULL, 1, NULL);
+
+	//SPI Communication
+	xTaskCreate(spi_com, "SPI Communication", configMINIMAL_STACK_SIZE, NULL, 1, NULL);
 }
