@@ -12,6 +12,7 @@
 #include "direction_control.h"
 #include "speed_control.h"
 #include "uart_debug.h"
+#include "spi_com.h"
 
 void start_tasks(void);
 

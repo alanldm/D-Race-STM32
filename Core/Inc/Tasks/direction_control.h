@@ -11,7 +11,7 @@
 #define SERVO_CENTER_VALUE 3000
 
 #include "stm32l4xx_hal.h"
-#include "common_functions.h"
+#include <utils.h>
 
 extern TIM_HandleTypeDef htim2;
 
