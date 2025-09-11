@@ -30,6 +30,6 @@ void speed_control(void* pvParameters){
 		//Increments values to increase motor speed. For tests only
 		speed_trigger += increment;
 		if(speed_trigger >= 1023) speed_trigger = 0;
-
+		vTaskDelay(10);
 	}
 }

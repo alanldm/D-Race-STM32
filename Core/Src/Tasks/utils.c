@@ -7,6 +7,8 @@
 
 #include "utils.h"
 
+QueueHandle_t data_queue;
+
 /*Mapping function*/
 long map(long x, long in_min, long in_max, long out_min, long out_max) {
     //Avoids division by 0

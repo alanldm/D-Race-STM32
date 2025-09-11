@@ -2,7 +2,7 @@
  * start_tasks.c
  *
  *  Created on: Sep 9, 2025
- *      Author: alan
+ *      Author: Alan LIMA DE MEDEIROS, Gabriel ROBERTO LIMA
  */
 #include "start_tasks.h"
 
@@ -14,6 +14,12 @@ void start_tasks(void){
 //				1,							/* Priority at which the task is created. */
 //				NULL);      				/* Used to pass out the created task's handle. */
 
+	/*MESSAGE QUEUES*/
+	// spi_communication to decode task
+	data_queue = xQueueCreate(1, sizeof(dataFrame_t));
+	//!todo: include queue creation verification
+
+	/*TASKS*/
 	//Direction task
 	xTaskCreate(direction_control, "Direction Control", configMINIMAL_STACK_SIZE, NULL, 1, NULL);
 
@@ -22,4 +28,7 @@ void start_tasks(void){
 
 	//SPI Communication
 	xTaskCreate(spi_com, "SPI Communication", configMINIMAL_STACK_SIZE, NULL, 1, NULL);
+
+	//Decoding and Spread data
+	xTaskCreate(decode, "Decode received data", configMINIMAL_STACK_SIZE, NULL, 1, NULL);
 }
