@@ -12,7 +12,7 @@ QueueHandle_t speed_queue;
 QueueHandle_t direction_queue;
 
 /*Mapping function*/
-long map(long x, long in_min, long in_max, long out_min, long out_max) {
+long map(long x, float in_min, float in_max, long out_min, long out_max) {
     //Avoids division by 0
 	if (in_max == in_min) return out_min;
 
