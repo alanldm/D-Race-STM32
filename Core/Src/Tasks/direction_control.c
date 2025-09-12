@@ -20,14 +20,13 @@ void direction_control(void* pvParameters){
 
 		xQueueReceive(direction_queue, &direction, portMAX_DELAY);
 		//Converts analog values into values between servo min and max values;
-		uint16_t duty_cycle = map(analog_value, 1, 1024, servo_min, servo_max);
+		uint16_t duty_cycle = map(direction, 32767, -32767, servo_min, servo_max);
 
 		TIM2->CCR2 = duty_cycle;
 
 		//Increments values to sweep from left to right. It was used only for tests
-		analog_value += increment;
-		if(analog_value >= 1024) analog_value = 0;
+//		analog_value += increment;
+//		if(analog_value >= 1024) analog_value = 0;
 
-		vTaskDelay(1000);
 	}
 }
