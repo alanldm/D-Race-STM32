@@ -35,3 +35,27 @@ void start_tasks(void){
 	//Decoding and Spread data
 	xTaskCreate(decode, "Decode received data", configMINIMAL_STACK_SIZE, NULL, 1, NULL);
 }
+
+/*
+* FreeRTOS callback function for stack overflow detection
+*/
+void vApplicationStackOverflowHook( TaskHandle_t xTask, signed char *pcTaskName )
+{
+	const char msg[] = "Stack Overflow!\r\n";
+    HAL_UART_Transmit(&huart2, (uint8_t*)msg, strlen(msg), HAL_MAX_DELAY);
+
+    while(1);
+    NVIC_SystemReset();
+}
+
+/*
+* FreeRTOS callback function for heap overflow detection
+*/
+void vApplicationMallocFailedHook( void )
+{
+	const char msg[] = "Heap Overflow!\r\n";
+	HAL_UART_Transmit(&huart2, (uint8_t*)msg, strlen(msg), HAL_MAX_DELAY);
+
+    while(1);
+    NVIC_SystemReset();
+}
