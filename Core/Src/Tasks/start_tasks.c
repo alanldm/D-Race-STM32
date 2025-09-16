@@ -35,6 +35,9 @@ void start_tasks(void){
 
 	//Decoding and Spread data
 	xTaskCreate(decode, "Decode received data", configMINIMAL_STACK_SIZE, NULL, 1, NULL);
+
+	// Buzzer
+	xTaskCreate(buzzer, "Buzzing and singing", 5*configMINIMAL_STACK_SIZE, NULL, 1, NULL);
 }
 
 /*
