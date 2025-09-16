@@ -19,6 +19,7 @@ void start_tasks(void){
 	data_queue = xQueueCreate(1, sizeof(dataFrame_t));
 	speed_queue = xQueueCreate(1, sizeof(float));
 	direction_queue = xQueueCreate(1, sizeof(float));
+	reverse_break_queue = xQueueCreate(1, sizeof(float));
 
 	//!todo: include queue creation verification
 

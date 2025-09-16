@@ -23,7 +23,8 @@ void decode(void* pvParameters){
 
 	while(1){
 		xQueueReceive(data_queue, &received_frame, portMAX_DELAY);
-		xQueueSend(speed_queue, &received_frame.left_joystick_y_axis, portMAX_DELAY);
+		xQueueSend(speed_queue, &received_frame.LT, portMAX_DELAY);
+		xQueueSend(reverse_break_queue, &received_frame.RT, portMAX_DELAY);
 		xQueueSend(direction_queue, &received_frame.right_joystick_x_axis, portMAX_DELAY);
 	}
 }

@@ -11,10 +11,17 @@
 #include "FreeRTOS.h"
 #include "queue.h"
 
+#define MAX_SPEED_STEP    3
+#define SERVO_MAX_VALUE   3400
+#define SERVO_MIN_VALUE   2600
+#define TRIGGER_LOW      -1.0
+#define TRIGGER_HIGH 	  1.0
+
 /*COMMON OBJECTS AND VARIABLES*/
 extern QueueHandle_t data_queue;
 extern QueueHandle_t speed_queue;
 extern QueueHandle_t direction_queue;
+extern QueueHandle_t reverse_break_queue;
 
 /*COMMON STRUCTS*/
 
@@ -30,6 +37,6 @@ typedef struct dataFrame {
 } dataFrame_t ;
 
 /* COMMON FUNCTION PROTOTYPES*/
-long map(long x, float in_min, float in_max, long out_min, long out_max);
+long map(float x, float in_min, float in_max, long out_min, long out_max);
 
 #endif /* INC_TASKS_UTILS_H_ */

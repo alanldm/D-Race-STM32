@@ -9,13 +9,10 @@
 
 void speed_control(void* pvParameters){
 
-	uint16_t speed_trigger = 0; //Represents value received from acceleration trigger
-	uint16_t rear_trigger = 0; //Represents value received from rear trigger
-	uint16_t increment = 128;
-	uint16_t motor_max = 3150;
-	uint16_t motor_min = 2750;
 	float speed = 0;
-
+	float brake_reverse;
+	float last_speed = 0;
+	uint16_t duty_cycle = 0;
 	HAL_TIM_PWM_Start(&htim1, TIM_CHANNEL_3);
 
 	//Defines central value to wait ESC self configuration
@@ -23,14 +20,35 @@ void speed_control(void* pvParameters){
 	vTaskDelay(5000);
 
 	while(1){
-		//Converts analog values into values between servo min and max values;
+		//Gets values from message queue
 		xQueueReceive(speed_queue, &speed, portMAX_DELAY);
-		uint16_t duty_cycle = map(speed, 32767, -32768, motor_min, motor_max);
+		xQueueReceive(reverse_break_queue, &brake_reverse, portMAX_DELAY);
 
-		TIM1->CCR3 = duty_cycle;
+		// Maps values between 0 and 1
+		speed = (speed + 1) / 2;
+		brake_reverse = (brake_reverse + 1) / 2;
 
-		//Increments values to increase motor speed. For tests only
-//		speed_trigger += increment;
-//		if(speed_trigger >= 1023) speed_trigger = 0;
+		// Pioritize reverse/break
+		if (brake_reverse > 0.01f) {
+			duty_cycle = 3000 - (brake_reverse * 1000);
+			last_speed = -brake_reverse;
+		} else {
+			duty_cycle = 3000 + (speed * 1000);
+			last_speed = speed;
+		}
+
+		if(brake_reverse == speed){
+			TIM1->CCR3 = 3000;
+		}else if(fabs(duty_cycle - TIM1->CCR3) > MAX_SPEED_STEP) {
+			if (duty_cycle > TIM1->CCR3) {
+				TIM1->CCR3 += MAX_SPEED_STEP;
+			} else {
+				TIM1->CCR3 -= MAX_SPEED_STEP;
+			}
+		}else{
+			TIM1->CCR3 = duty_cycle;
+		}
+
+		vTaskDelay(16);
 	}
 }
