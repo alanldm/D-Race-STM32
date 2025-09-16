@@ -10,6 +10,8 @@
 
 #include "stm32l4xx_hal.h"
 #include <utils.h>
+#include <math.h>
+
 extern TIM_HandleTypeDef htim1;
 
 void speed_control(void* pvParameters);
