@@ -12,6 +12,7 @@ QueueHandle_t speed_queue;
 QueueHandle_t direction_queue;
 QueueHandle_t reverse_break_queue;
 QueueHandle_t buzzer_queue;
+QueueHandle_t honker_queue;
 
 
 /*Mapping function*/

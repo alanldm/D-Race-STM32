@@ -14,6 +14,7 @@
 #include "uart_debug.h"
 #include "spi_com.h"
 #include "buzzer.h"
+#include "honker.h"
 #include <string.h>
 
 void start_tasks(void);
