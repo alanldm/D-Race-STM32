@@ -13,6 +13,7 @@
 #include "speed_control.h"
 #include "uart_debug.h"
 #include "spi_com.h"
+#include "buzzer.h"
 #include <string.h>
 
 void start_tasks(void);
