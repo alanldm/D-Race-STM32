@@ -26,5 +26,7 @@ void decode(void* pvParameters){
 		xQueueSend(speed_queue, &received_frame.LT, portMAX_DELAY);
 		xQueueSend(reverse_break_queue, &received_frame.RT, portMAX_DELAY);
 		xQueueSend(direction_queue, &received_frame.right_joystick_x_axis, portMAX_DELAY);
+
+		xQueueSend(buzzer_queue, &received_frame.buttons, portMAX_DELAY);
 	}
 }

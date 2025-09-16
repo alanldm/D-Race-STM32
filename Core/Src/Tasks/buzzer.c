@@ -11,9 +11,10 @@
 #include <string.h>
 
 static void play_baroes_da_pisadinha(void);
+static void honk(void);
 
 void buzzer(void *pvParameters) {
-	dataFrame_t received_frame;
+	uint32_t buttons;
 	TIM3->PSC = 5;
 	const char msg[] = "Ai...\r\n";
 	HAL_UART_Transmit(&huart2, (uint8_t*)msg, strlen(msg), HAL_MAX_DELAY);
@@ -23,8 +24,8 @@ void buzzer(void *pvParameters) {
 	play_baroes_da_pisadinha();
 
 	while(1) {
-		xQueueReceive(data_queue, &received_frame, portMAX_DELAY);
-		if((received_frame.buttons & (1 << 1)) != 0) {
+		xQueueReceive(buzzer_queue, &buttons, portMAX_DELAY);
+		if((buttons & (1 << 1)) != 0) {
 			play_baroes_da_pisadinha();
 		}
 	}

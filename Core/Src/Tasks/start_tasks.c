@@ -20,6 +20,7 @@ void start_tasks(void){
 	speed_queue = xQueueCreate(1, sizeof(float));
 	direction_queue = xQueueCreate(1, sizeof(float));
 	reverse_break_queue = xQueueCreate(1, sizeof(float));
+	buzzer_queue = xQueueCreate(1, sizeof(uint32_t));
 
 	//!todo: include queue creation verification
 
