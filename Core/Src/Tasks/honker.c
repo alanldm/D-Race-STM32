@@ -12,13 +12,10 @@ static void honk(void);
 void honker(void* pvParameters) {
 	uint32_t buttons;
 	TIM3->PSC = 5;
-	const char msg[] = "Ai...\r\n";
-	HAL_UART_Transmit(&huart2, (uint8_t*)msg, strlen(msg), HAL_MAX_DELAY);
 
-//	honk();
 	while(1) {
 		xQueueReceive(honker_queue, &buttons, portMAX_DELAY);
-		if((buttons & (1 << 0)) != 0) {
+		if((buttons & (1 << 3)) != 0) {
 			honk();
 		}
 	}

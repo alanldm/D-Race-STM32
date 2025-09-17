@@ -16,16 +16,14 @@ static void honk(void);
 void buzzer(void *pvParameters) {
 	uint32_t buttons;
 	TIM3->PSC = 5;
-	const char msg[] = "Ai...\r\n";
-	HAL_UART_Transmit(&huart2, (uint8_t*)msg, strlen(msg), HAL_MAX_DELAY);
 
-	HAL_TIM_PWM_Start(&htim3,TIM_CHANNEL_1);
+	HAL_TIM_PWM_Start(&htim3, TIM_CHANNEL_1);
 
-	play_baroes_da_pisadinha();
+//	play_baroes_da_pisadinha();
 
 	while(1) {
 		xQueueReceive(buzzer_queue, &buttons, portMAX_DELAY);
-		if((buttons & (1 << 1)) != 0) {
+		if((buttons & (1 << 4)) != 0) {
 			play_baroes_da_pisadinha();
 		}
 	}
