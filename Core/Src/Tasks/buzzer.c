@@ -11,20 +11,19 @@
 #include <string.h>
 
 static void play_baroes_da_pisadinha(void);
+static void honk(void);
 
 void buzzer(void *pvParameters) {
-	dataFrame_t received_frame;
+	uint32_t buttons;
 	TIM3->PSC = 5;
-	const char msg[] = "Ai...\r\n";
-	HAL_UART_Transmit(&huart2, (uint8_t*)msg, strlen(msg), HAL_MAX_DELAY);
 
-	HAL_TIM_PWM_Start(&htim3,TIM_CHANNEL_1);
+	HAL_TIM_PWM_Start(&htim3, TIM_CHANNEL_2);
 
-	play_baroes_da_pisadinha();
+//	play_baroes_da_pisadinha();
 
 	while(1) {
-		xQueueReceive(data_queue, &received_frame, portMAX_DELAY);
-		if((received_frame.buttons & (1 << 1)) != 0) {
+		xQueueReceive(buzzer_queue, &buttons, portMAX_DELAY);
+		if((buttons & (1 << 4)) != 0) {
 			play_baroes_da_pisadinha();
 		}
 	}
@@ -84,12 +83,12 @@ static void play_baroes_da_pisadinha(void) {
 	    // we only play the note for 90% of the duration, leaving 10% as a pause
 //	    tone(buzzer, melody[thisNote], noteDuration * 0.9);
 	    TIM3->ARR = melody[thisNote]/5;
-	    TIM3->CCR1 = TIM3->ARR/2;
+	    TIM3->CCR2 = TIM3->ARR/2;
 
 	    vTaskDelay(noteDuration * 0.9);
 
 	    TIM3->ARR = REST/5;
-		TIM3->CCR1 = TIM3->ARR/2;
+		TIM3->CCR2 = TIM3->ARR/2;
 
 	    vTaskDelay(noteDuration);
 

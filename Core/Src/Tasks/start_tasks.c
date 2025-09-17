@@ -20,6 +20,8 @@ void start_tasks(void){
 	speed_queue = xQueueCreate(1, sizeof(float));
 	direction_queue = xQueueCreate(1, sizeof(float));
 	reverse_break_queue = xQueueCreate(1, sizeof(float));
+	buzzer_queue = xQueueCreate(1, sizeof(uint32_t));
+	honker_queue = xQueueCreate(1, sizeof(uint32_t));
 
 	//!todo: include queue creation verification
 
@@ -38,6 +40,9 @@ void start_tasks(void){
 
 	// Buzzer
 	xTaskCreate(buzzer, "Buzzing and singing", 5*configMINIMAL_STACK_SIZE, NULL, 1, NULL);
+
+	// Honker
+	xTaskCreate(honker, "Honking and buzzing", configMINIMAL_STACK_SIZE, NULL, 1, NULL);
 }
 
 /*
