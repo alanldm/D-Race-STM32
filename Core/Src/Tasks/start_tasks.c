@@ -47,7 +47,7 @@ void start_tasks(void){
 
 
 	// Robotic Arm
-	BaseType_t err = xTaskCreate(robotic_arm, "Robotic arm", configMINIMAL_STACK_SIZE, NULL, 1, NULL);
+	xTaskCreate(robotic_arm, "Robotic arm", configMINIMAL_STACK_SIZE, NULL, 1, NULL);
 }
 
 /*

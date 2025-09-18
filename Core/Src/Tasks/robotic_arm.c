@@ -26,23 +26,36 @@ void robotic_arm(void* pvParameters){
 		right_x = received_data.right_joystick_x_axis;
 		right_y = received_data.right_joystick_y_axis;
 
-		if(right_x < -0.0001){
-			if(TIM4->CCR1 <= 5000){
-				TIM4->CCR1 -= 10;
+		if(received_data.buttons && 16384){
+			TIM4->CCR1 = 5000;
+			TIM4->CCR2 = 5050;
+		}else{
+			if(fabs(right_x) > fabs(right_y)){
+				right_y = 0;
+			}else {
+				right_x = 0;
 			}
-		}else if(right_x > 0.0001){
-			if(TIM4->CCR1 >= 1000){
-				TIM4->CCR1 += 10;
+
+			if(right_x < -0.1){
+				if(TIM4->CCR2 > 3600){
+					TIM4->CCR2 += 40*right_x;
+				}
+			}else if(right_x > 0.1){
+				if(TIM4->CCR2 < 5050){
+					TIM4->CCR2 += 40*right_x;
+				}
+			}
+			if(right_y < -0.1){
+				if(TIM4->CCR1 > 1000){
+					TIM4->CCR1 += 40*right_y;
+				}
+			}else if(right_y > 0.1){
+				if(TIM4->CCR1 < 5000){
+					TIM4->CCR1 += 40*right_y;
+				}
 			}
 		}
-		if(right_y < -0.0001){
-			if(TIM4->CCR2 <= 5050){
-				TIM4->CCR2 -= 10;
-			}
-		}else if(right_y > 0.0001){
-			if(TIM4->CCR2 >= 3600){
-				TIM4->CCR2 += 10;
-			}
-		}
+
+		vTaskDelay(10);
 	}
 }
