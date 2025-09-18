@@ -43,6 +43,11 @@ void start_tasks(void){
 
 	// Honker
 	xTaskCreate(honker, "Honking and buzzing", configMINIMAL_STACK_SIZE, NULL, 1, NULL);
+
+
+
+	// Robotic Arm
+	BaseType_t err = xTaskCreate(robotic_arm, "Robotic arm", configMINIMAL_STACK_SIZE, NULL, 1, NULL);
 }
 
 /*

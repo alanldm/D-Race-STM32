@@ -17,6 +17,8 @@
 #include "honker.h"
 #include <string.h>
 
+#include "robotic_arm.h"
+
 void start_tasks(void);
 
 #endif /* INC_TASKS_START_TASKS_H_ */
