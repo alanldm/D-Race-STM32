@@ -24,6 +24,7 @@ extern QueueHandle_t direction_queue;
 extern QueueHandle_t reverse_break_queue;
 extern QueueHandle_t buzzer_queue;
 extern QueueHandle_t honker_queue;
+extern QueueHandle_t arm_queue;
 
 /*COMMON STRUCTS*/
 

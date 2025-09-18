@@ -29,5 +29,6 @@ void decode(void* pvParameters){
 
 		xQueueSend(buzzer_queue, &received_frame.buttons, 0);
 		xQueueSend(honker_queue, &received_frame.buttons, 0);
+		xQueueSend(arm_queue, &received_frame, 0);
 	}
 }

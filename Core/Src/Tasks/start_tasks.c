@@ -22,7 +22,7 @@ void start_tasks(void){
 	reverse_break_queue = xQueueCreate(1, sizeof(float));
 	buzzer_queue = xQueueCreate(1, sizeof(uint32_t));
 	honker_queue = xQueueCreate(1, sizeof(uint32_t));
-
+	arm_queue = xQueueCreate(1, sizeof(dataFrame_t));
 	//!todo: include queue creation verification
 
 	/*TASKS*/

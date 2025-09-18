@@ -9,14 +9,40 @@
 
 void robotic_arm(void* pvParameters){
 
+	dataFrame_t received_data;
+	float right_x;
+	float right_y;
 	HAL_TIM_PWM_Start(&htim4, TIM_CHANNEL_1);
 	HAL_TIM_PWM_Start(&htim4, TIM_CHANNEL_2);
 
 	//Defines central value to wait ESC self configuration
-	TIM4->CCR1 = 3000;
-	TIM4->CCR2 = 3000;
+	TIM4->CCR1 = 5000; // between 5000 and 1000
+	TIM4->CCR2 = 5000; // between 3600 and 5050
 	vTaskDelay(5000);
 
 	while(1){
+		xQueueReceive(arm_queue, &received_data, 0);
+
+		right_x = received_data.right_joystick_x_axis;
+		right_y = received_data.right_joystick_y_axis;
+
+		if(right_x < -0.0001){
+			if(TIM4->CCR1 <= 5000){
+				TIM4->CCR1 -= 10;
+			}
+		}else if(right_x > 0.0001){
+			if(TIM4->CCR1 >= 1000){
+				TIM4->CCR1 += 10;
+			}
+		}
+		if(right_y < -0.0001){
+			if(TIM4->CCR2 <= 5050){
+				TIM4->CCR2 -= 10;
+			}
+		}else if(right_y > 0.0001){
+			if(TIM4->CCR2 >= 3600){
+				TIM4->CCR2 += 10;
+			}
+		}
 	}
 }
