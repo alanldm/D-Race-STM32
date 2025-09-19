@@ -15,9 +15,11 @@
 #include "spi_com.h"
 #include "buzzer.h"
 #include "honker.h"
+#include "i2c_com.h"
+#include "robotic_arm.h"
+
 #include <string.h>
 
-#include "robotic_arm.h"
 
 void start_tasks(void);
 

@@ -23,20 +23,20 @@ void honker(void* pvParameters) {
 
 static void honk(void) {
 	TIM3->ARR = HONKER_NOTE/5;
-	TIM3->CCR2 = TIM3->ARR/2;
+	TIM3->CCR1 = TIM3->ARR/2;
 
 	vTaskDelay(100);
 
 	TIM3->ARR = REST/5;
-	TIM3->CCR2 = TIM3->ARR/2;
+	TIM3->CCR1 = TIM3->ARR/2;
 
 	vTaskDelay(100);
 
 	TIM3->ARR = HONKER_NOTE/5;
-	TIM3->CCR2 = TIM3->ARR/2;
+	TIM3->CCR1 = TIM3->ARR/2;
 
 	vTaskDelay(100);
 
 	TIM3->ARR = REST/5;
-	TIM3->CCR2 = TIM3->ARR/2;
+	TIM3->CCR1 = TIM3->ARR/2;
 }

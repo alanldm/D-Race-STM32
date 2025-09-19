@@ -25,7 +25,7 @@ void speed_control(void* pvParameters){
 		xQueueReceive(reverse_break_queue, &brake_reverse, portMAX_DELAY);
 
 		// Maps values between 0 and 1
-		speed = (speed + 1) / 12;
+		speed = (speed + 1) / 6;
 		brake_reverse = (brake_reverse + 1) / 8;
 
 		// Pioritize reverse/break

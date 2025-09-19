@@ -27,7 +27,7 @@ void start_tasks(void){
 
 	/*TASKS*/
 	//Direction task
-	xTaskCreate(direction_control, "Direction Control", configMINIMAL_STACK_SIZE, NULL, 1, NULL);
+	xTaskCreate(direction_control, "Direction Control", configMINIMAL_STACK_SIZE, NULL, 2, NULL);
 
 	//Speed Control Task
 	xTaskCreate(speed_control, "Speed Control", configMINIMAL_STACK_SIZE, NULL, 1, NULL);
@@ -44,10 +44,11 @@ void start_tasks(void){
 	// Honker
 	xTaskCreate(honker, "Honking and buzzing", configMINIMAL_STACK_SIZE, NULL, 1, NULL);
 
-
+	// I2C Communication
+	BaseType_t err = xTaskCreate(telemetry, "Telemetry data", configMINIMAL_STACK_SIZE, NULL, 1, NULL);
 
 	// Robotic Arm
-	xTaskCreate(robotic_arm, "Robotic arm", configMINIMAL_STACK_SIZE, NULL, 1, NULL);
+	err = xTaskCreate(robotic_arm, "Robotic arm", configMINIMAL_STACK_SIZE, NULL, 1, NULL);
 }
 
 /*

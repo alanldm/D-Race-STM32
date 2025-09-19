@@ -11,7 +11,7 @@
 #include "FreeRTOS.h"
 #include "queue.h"
 
-#define MAX_SPEED_STEP    3
+#define MAX_SPEED_STEP    20
 #define SERVO_MAX_VALUE   3400
 #define SERVO_MIN_VALUE   2600
 #define TRIGGER_LOW      -1.0
@@ -38,6 +38,13 @@ typedef struct dataFrame {
     float LT ;
     float RT ;
 } dataFrame_t ;
+
+typedef struct telemetryFrame{
+    uint16_t accel_x;
+    uint16_t accel_y;
+    uint16_t accel_z;
+}telemetryFrame_t;
+
 
 /* COMMON FUNCTION PROTOTYPES*/
 long map(float x, float in_min, float in_max, long out_min, long out_max);

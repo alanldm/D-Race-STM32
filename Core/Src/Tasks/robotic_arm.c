@@ -12,6 +12,7 @@ void robotic_arm(void* pvParameters){
 	dataFrame_t received_data;
 	float right_x;
 	float right_y;
+	uint32_t buttons;
 	HAL_TIM_PWM_Start(&htim4, TIM_CHANNEL_1);
 	HAL_TIM_PWM_Start(&htim4, TIM_CHANNEL_2);
 
@@ -25,8 +26,9 @@ void robotic_arm(void* pvParameters){
 
 		right_x = received_data.right_joystick_x_axis;
 		right_y = received_data.right_joystick_y_axis;
+		buttons = received_data.buttons;
 
-		if(received_data.buttons && 16384){
+		if((received_data.buttons & (1 << 14)) != 0){
 			TIM4->CCR1 = 5000;
 			TIM4->CCR2 = 5050;
 		}else{

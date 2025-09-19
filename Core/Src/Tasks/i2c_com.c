@@ -61,6 +61,6 @@ void telemetry(void* pvParameters){
 		if(ADXL345_ReadAcceleration(&telemetry.accel_x, &telemetry.accel_y, &telemetry.accel_z) == HAL_OK){
 			HAL_I2C_Master_Transmit_DMA(&hi2c1, ESP32_ADDR, (uint8_t*)&telemetry, sizeof(telemetry));
 		}
-		vTaskDelay(1);
+		vTaskDelay(10);
 	}
 }
