@@ -11,7 +11,6 @@ void speed_control(void* pvParameters){
 
 	float speed = 0;
 	float brake_reverse;
-	float last_speed = 0;
 	uint16_t duty_cycle = 0;
 	HAL_TIM_PWM_Start(&htim1, TIM_CHANNEL_3);
 
@@ -31,10 +30,8 @@ void speed_control(void* pvParameters){
 		// Pioritize reverse/break
 		if (brake_reverse > 0.01f) {
 			duty_cycle = 3000 - (brake_reverse * 1000);
-			last_speed = -brake_reverse;
 		} else {
 			duty_cycle = 3000 + (speed * 1000);
-			last_speed = speed;
 		}
 
 		if(brake_reverse == speed){
