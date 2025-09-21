@@ -22,12 +22,12 @@ void start_tasks(void){
 	reverse_break_queue = xQueueCreate(1, sizeof(float));
 	buzzer_queue = xQueueCreate(1, sizeof(uint32_t));
 	honker_queue = xQueueCreate(1, sizeof(uint32_t));
-
+	arm_queue = xQueueCreate(1, sizeof(dataFrame_t));
 	//!todo: include queue creation verification
 
 	/*TASKS*/
 	//Direction task
-	xTaskCreate(direction_control, "Direction Control", configMINIMAL_STACK_SIZE, NULL, 1, NULL);
+	xTaskCreate(direction_control, "Direction Control", configMINIMAL_STACK_SIZE, NULL, 2, NULL);
 
 	//Speed Control Task
 	xTaskCreate(speed_control, "Speed Control", configMINIMAL_STACK_SIZE, NULL, 1, NULL);
@@ -43,6 +43,12 @@ void start_tasks(void){
 
 	// Honker
 	xTaskCreate(honker, "Honking and buzzing", configMINIMAL_STACK_SIZE, NULL, 1, NULL);
+
+	// I2C Communication
+	BaseType_t err = xTaskCreate(telemetry, "Telemetry data", configMINIMAL_STACK_SIZE, NULL, 1, NULL);
+
+	// Robotic Arm
+	err = xTaskCreate(robotic_arm, "Robotic arm", configMINIMAL_STACK_SIZE, NULL, 1, NULL);
 }
 
 /*

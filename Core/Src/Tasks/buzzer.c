@@ -17,7 +17,7 @@ void buzzer(void *pvParameters) {
 	uint32_t buttons;
 	TIM3->PSC = 5;
 
-	HAL_TIM_PWM_Start(&htim3, TIM_CHANNEL_2);
+	HAL_TIM_PWM_Start(&htim3, TIM_CHANNEL_1);
 
 //	play_baroes_da_pisadinha();
 
@@ -83,12 +83,12 @@ static void play_baroes_da_pisadinha(void) {
 	    // we only play the note for 90% of the duration, leaving 10% as a pause
 //	    tone(buzzer, melody[thisNote], noteDuration * 0.9);
 	    TIM3->ARR = melody[thisNote]/5;
-	    TIM3->CCR2 = TIM3->ARR/2;
+	    TIM3->CCR1 = TIM3->ARR/2;
 
 	    vTaskDelay(noteDuration * 0.9);
 
 	    TIM3->ARR = REST/5;
-		TIM3->CCR2 = TIM3->ARR/2;
+		TIM3->CCR1 = TIM3->ARR/2;
 
 	    vTaskDelay(noteDuration);
 
