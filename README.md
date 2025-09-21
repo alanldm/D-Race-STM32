@@ -1,15 +1,73 @@
 # D-Race-STM32
 
-# Introduction
+## 1. Setup and GIT
 
-# Implemented features 
+## 2. Team Presentation
 
-## Communication
+## 3. General Architecture
 
-## Controlling Motors
+## 4. Software Architecture
 
-Motor's speed and sense are controlled by a 50Hz PWM signal generated with TIMER1. To arrive on this frequency, the prescaler was set to 39 and ARR
+The FreeRTOS-based solution uses different tasks to execute multiple parts of D-Race system. To avoid using shared variables protected by mutexes, we implemented message queues to distribute data from communication task to the others. 
 
-## Controlling Servos
+![task scheme](doc/Tasks_scheme.svg)
 
-## Controlling Buzzers
+### 4.1. Start Tasks
+
+Before kernel starts, all resources such as message queues, semaphores and mutexes as well as defined tasks **must** be initialized.
+
+The `start_task()` function was created to **centralize and simplify** this operation. It is located in the `start_tasks.c` file under `./Core/Src/Tasks/`.
+
+> **Note 1:** In `main()`, this function **must** be called before `osKernelStart()`, otherwise the tasks will not be executed.
+
+> **Note 2:** It is recommended to verify all function's return values to ensure all resources and tasks initialized correctely.
+
+### 4.2. Timer configuration and PWM Generation
+
+The car propulsion and steering systems require an RC signal, which is based on a **50Hz PWM (Pulse Width Modulation)** signal with pulse ranging from 1ms to 2ms to control the motor. To achieve at this frequency, we implement a clock divider using the timer. The STM32L476RG operates in an oscillator frequency of $f_{osc} = 80MHz$, while the target PWM frequency is $f_{PWM}=50Hz$. The timer must therefore count up to : $$\frac{f_{osc}}{f_{PWM}} = \frac{80MHz}{50Hz} = 1.6M$$
+
+Since the timer is **16-bit** (max count = 65,535), a **prescaler is mandatory** to extend the counting range. The prescaler operates at $f_{osc}$ and increments the timer by 1 each time it overflows. To maximize timer resolution, we prioritize a **larger period value** for finer control.
+
+For this project, we configured:
+- **Prescaler (PSC)**: 40 (i.e., **$PSC = 39$**, since counting starts at 0).
+- **Timer period**: 40,000 (i.e., **$Period = 39,999$**).
+This setup ensures the timer counts **40,000 cycles** after every **40 prescaler overflows**, achieving the desired 50 Hz frequency.
+
+### 4.3. Task Speed Control
+
+The **backward/brake and forward trigger values** are received from a message queue. This task **sets the PWM pulse width** to control both **motor speed and direction**.
+
+To **ensure smooth acceleration/deceleration**, an **acceleration ramp** is implemented with:
+1. **Gradual speed adjustments**:
+   - The difference between the **target duty cycle** and **current duty cycle** is checked.
+   - If the difference **exceeds** `MAX_SPEED_STEP`, the duty cycle is **incremented** by `MAX_SPEED_STEP`.
+   - If the difference is **smaller**, the duty cycle is **decremented** by `MAX_SPEED_STEP` (for controlled deceleration).
+2. **Fixed update interval**: A **16 ms delay** between adjustments to maintain consistent ramp behavior.
+
+This approach **eliminates abrupt speed changes** while ensuring responsive control.
+
+### 4.4. Task Direction Control
+
+The mechanical steering system consists of a **servo motor controlled by an RC signal**, where the **neutral position corresponds to a 1.5 ms pulse**. Adjusting the pulse width—**shortening it turns the car left**, while **lengthening it turns the car right**.
+
+The system receives a normalized steering command (ranging from **-1.0 to 1.0**) from the message queue (sent by the decode task). This value is then **linearly mapped** to the servo’s pulse width, **clamped between `SERVO_MIN_VALUE` and `SERVO_MAX_VALUE`** (determined empirically).
+
+> **Note 1:** This task uses a **higher priority** to ensure **low-latency steering response**. Without it, left/right turn commands experience **noticeable delay**.
+
+### 4.5. Task Robotic Arm Control
+
+### 4.6. Task Telemetry
+
+#### 4.6.1. I²C Communication
+
+#### 4.6.2. ADXL345 Sensor
+
+### 4.7. Task SPI Communication 
+
+### 4.8. Stack and heap overflow
+
+## 5. Debug
+
+## 6. Improvements
+
+## 7. Bugs
