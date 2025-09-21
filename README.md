@@ -56,6 +56,14 @@ The system receives a normalized steering command (ranging from **-1.0 to 1.0**)
 
 ### 4.5. Task Robotic Arm Control
 
+The system receives **right stick X/Y axis values and button state** from a message queue. When the button is pressed, the arm **resets to its rest position**.
+
+When the button is **not pressed**:
+- The **X and Y axis inputs** are processed
+- Each servo is positioned **proportionally to its axis value** (scaled by a weighting factor)
+
+> **Note:** Similar to direction control, all arm servo movements are **constrained by empirically determined limits** to prevent mechanical stress.
+ 
 ### 4.6. Task Telemetry
 
 #### 4.6.1. I²C Communication
