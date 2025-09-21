@@ -74,7 +74,18 @@ When the button is **not pressed**:
 
 ### 4.7. Task SPI Communication 
 
-### 4.8. Stack and heap overflow
+This task handles **SPI communication with the ESP32**, implementing the following process:
+1. **Buffer initialization**: Random values are sent to the ESP32 to fill the SPI buffer
+2. **Data reception**: All received data is forwarded to the decode task via a message queue
+
+> **Note:** DMA (Direct Memory Access) is enabled to:
+> - **Offload CPU** from peripheral-to-memory transfers
+> - **Prevent interrupt-related issues** during high-speed data transfer
+> - **Improve system responsiveness** by eliminating manual data copying
+
+### 4.8. Task Decode
+
+### 4.9. Stack and heap overflow
 
 ## 5. Debug
 
