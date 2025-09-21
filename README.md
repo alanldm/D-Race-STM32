@@ -83,7 +83,11 @@ This task handles **SPI communication with the ESP32**, implementing the followi
 > - **Prevent interrupt-related issues** during high-speed data transfer
 > - **Improve system responsiveness** by eliminating manual data copying
 
-### 4.8. Task Decode
+### 4.8. Decode Task
+
+The **decode task** acts as a **command router** that:
+1. Receives **raw joystick commands** via SPI communication
+2. **Selectively forwards** only the required parameters to each subsystem through dedicated message queues.
 
 ### 4.9. Stack and heap overflow
 
