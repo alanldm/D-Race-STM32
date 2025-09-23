@@ -68,9 +68,58 @@ When the button is **not pressed**:
  
 ### 4.6. Task Telemetry
 
+For the future, some control systems technics can be implmented. So the group decided to implement some telemetry, in fact, we added a ADXL345 sensor to capture acceleration value in x,y and z axis. With these values, it is possible to recover other data such as velocity and displacement.
+
 #### 4.6.1. I²C Communication
 
+I²C communication is used to configure and read data from accelerometer as well as send data to ESP32. STM32 is set as master and is responsible to administrate all the I²C network. Data read from the ADXL345 (in address 0x53) is stored into a `elemetryFrame_t` and the it is send to the ESP32 (address 0x54). 
+
+```c
+typedef struct telemetryFrame{
+    uint16_t accel_x;
+    uint16_t accel_y;
+    uint16_t accel_z;
+}telemetryFrame_t;
+```
+
 #### 4.6.2. ADXL345 Sensor
+
+The ADXL345 is a 3-axis accelerometer module. After its connetion, it is necessary to set some configurations such as data resolution and output range. 
+
+For this, some functions were developed to easily send the address and data to the configuration registers. 
+
+Calling `ADXL345_Init()` before task loop will configure the module. This function calls some specialized read and write functions. 
+
+```c
+static HAL_StatusTypeDef ADXL345_ReadRegister(uint8_t reg, uint8_t *value);
+```
+
+**Parameters:** 
+
+- `reg` Register address
+- `value` Register output data
+
+```c
+static HAL_StatusTypeDef ADXL345_WriteRegister(uint8_t reg, uint8_t value);
+```
+
+**Parameters:**
+
+- `reg` Register address
+- `value` Register input value
+
+For this project the module was configured with $\pm2g$ of range and full resolution. For more information about register configuration, you should visit [ADXL345 datasheet](https://www.analog.com/media/en/technical-documentation/data-sheets/adxl345.pdf).
+
+#### 4.6.3. Task loop
+
+Task loop reads the accelerometer data and then send it to the ESP32 module each 10ms.
+
+```c
+HAL_StatusTypeDef ADXL345_ReadAcceleration(uint16_t *x, uint16_t *y, uint16_t *z)
+```
+
+in this function, these three parameters corresponds to the acceleration in `x`, `y` and `z` axis.
+
 
 ### 4.7. Task SPI Communication 
 
@@ -78,11 +127,12 @@ This task handles **SPI communication with the ESP32**, implementing the followi
 1. **Buffer initialization**: Random values are sent to the ESP32 to fill the SPI buffer
 2. **Data reception**: All received data is forwarded to the decode task via a message queue
 
-> **Note:** DMA (Direct Memory Access) is enabled to:
+> **Note 1:** The STM32 is in slave mode to the SPI communication
+
+> **Note 2:** DMA (Direct Memory Access) is enabled to:
 > - **Offload CPU** from peripheral-to-memory transfers
 > - **Prevent interrupt-related issues** during high-speed data transfer
-> - **Improve system responsiveness** by eliminating manual data copying
-
+> - **Improve system responsiveness** by eliminating manual data copying 
 ### 4.8. Decode Task
 
 The **decode task** acts as a **command router** that:
