@@ -6,13 +6,18 @@
 
 ## 3. General Architecture
 
-## 4. Software Architecture
+## 4. Hardware Architecture
+
+This project uses `STM32 NUCLEO 476RG`. The pins used in this project are shown in the figure below: 
+![STM32 pinout](doc/stm32_pinout.svg)
+
+## 5. Software Architecture
 
 The FreeRTOS-based solution uses different tasks to execute multiple parts of D-Race system. To avoid using shared variables protected by mutexes, we implemented message queues to distribute data from communication task to the others. 
 
 ![task scheme](doc/Tasks_scheme.svg)
 
-### 4.1. Start Tasks
+### 5.1. Start Tasks
 
 Before kernel starts, all resources such as message queues, semaphores and mutexes as well as defined tasks **must** be initialized.
 
@@ -22,7 +27,7 @@ The `start_task()` function was created to **centralize and simplify** this oper
 
 > **Note 2:** It is recommended to verify all function's return values to ensure all resources and tasks initialized correctely.
 
-### 4.2. Timer configuration and PWM Generation
+### 5.2. Timer configuration and PWM Generation
 
 The car propulsion and steering systems require an RC signal, which is based on a **50Hz PWM (Pulse Width Modulation)** signal with pulse ranging from 1ms to 2ms to control the motor. To achieve at this frequency, we implement a clock divider using the timer. The STM32L476RG operates in an oscillator frequency of $f_{osc} = 80MHz$, while the target PWM frequency is $f_{PWM}=50Hz$. The timer must therefore count up to : $$\frac{f_{osc}}{f_{PWM}} = \frac{80MHz}{50Hz} = 1.6M$$
 
@@ -33,7 +38,7 @@ For this project, we configured:
 - **Timer period**: 40,000 (i.e., **$Period = 39,999$**).
 This setup ensures the timer counts **40,000 cycles** after every **40 prescaler overflows**, achieving the desired 50 Hz frequency.
 
-### 4.3. Task Speed Control
+### 5.3. Task Speed Control
 
 The **backward/brake and forward trigger values** are received from a message queue. This task **sets the PWM pulse width** to control both **motor speed and direction**.
 
@@ -46,7 +51,7 @@ To **ensure smooth acceleration/deceleration**, an **acceleration ramp** is impl
 
 This approach **eliminates abrupt speed changes** while ensuring responsive control.
 
-### 4.4. Task Direction Control
+### 5.4. Task Direction Control
 
 The mechanical steering system consists of a **servo motor controlled by an RC signal**, where the **neutral position corresponds to a 1.5 ms pulse**. Adjusting the pulse width—**shortening it turns the car left**, while **lengthening it turns the car right**.
 
@@ -54,7 +59,7 @@ The system receives a normalized steering command (ranging from **-1.0 to 1.0**)
 
 > **Note 1:** This task uses a **higher priority** to ensure **low-latency steering response**. Without it, left/right turn commands experience **noticeable delay**.
 
-### 4.5. Task Robotic Arm Control
+### 5.5. Task Robotic Arm Control
 
 The system receives **right stick X/Y axis values and button state** from a message queue. When the button is pressed, the arm **immediately resets to its rest position**.
 
@@ -66,11 +71,11 @@ When the button is **not pressed**:
 > **Note:** Similar to direction control, all arm servo movements are **constrained by empirically determined limits** (stored as `ARM_SERVO_MIN/MAX` constants) to prevent mechanical stress.
 
  
-### 4.6. Task Telemetry
+### 5.6. Task Telemetry
 
 For the future, some control systems technics can be implmented. So the group decided to implement some telemetry, in fact, we added a ADXL345 sensor to capture acceleration value in x,y and z axis. With these values, it is possible to recover other data such as velocity and displacement.
 
-#### 4.6.1. I²C Communication
+#### 5.6.1. I²C Communication
 
 I²C communication is used to configure and read data from accelerometer as well as send data to ESP32. STM32 is set as master and is responsible to administrate all the I²C network. Data read from the ADXL345 (in address 0x53) is stored into a `elemetryFrame_t` and the it is send to the ESP32 (address 0x54). 
 
@@ -82,7 +87,7 @@ typedef struct telemetryFrame{
 }telemetryFrame_t;
 ```
 
-#### 4.6.2. ADXL345 Sensor
+#### 5.6.2. ADXL345 Sensor
 
 The ADXL345 is a 3-axis accelerometer module. After its connetion, it is necessary to set some configurations such as data resolution and output range. 
 
@@ -110,7 +115,7 @@ static HAL_StatusTypeDef ADXL345_WriteRegister(uint8_t reg, uint8_t value);
 
 For this project the module was configured with $\pm2g$ of range and full resolution. For more information about register configuration, you should visit [ADXL345 datasheet](https://www.analog.com/media/en/technical-documentation/data-sheets/adxl345.pdf).
 
-#### 4.6.3. Task loop
+#### 5.6.3. Task loop
 
 Task loop reads the accelerometer data and then send it to the ESP32 module each 10ms.
 
@@ -121,7 +126,7 @@ HAL_StatusTypeDef ADXL345_ReadAcceleration(uint16_t *x, uint16_t *y, uint16_t *z
 in this function, these three parameters corresponds to the acceleration in `x`, `y` and `z` axis.
 
 
-### 4.7. Task SPI Communication 
+### 5.7. Task SPI Communication 
 
 This task handles **SPI communication with the ESP32**, implementing the following process:
 1. **Buffer initialization**: Random values are sent to the ESP32 to fill the SPI buffer
@@ -133,16 +138,16 @@ This task handles **SPI communication with the ESP32**, implementing the followi
 > - **Offload CPU** from peripheral-to-memory transfers
 > - **Prevent interrupt-related issues** during high-speed data transfer
 > - **Improve system responsiveness** by eliminating manual data copying 
-### 4.8. Decode Task
+### 5.8. Decode Task
 
 The **decode task** acts as a **command router** that:
 1. Receives **raw joystick commands** via SPI communication
 2. **Selectively forwards** only the required parameters to each subsystem through dedicated message queues.
 
-### 4.9. Stack and heap overflow
+### 5.9. Stack and heap overflow
 
-## 5. Debug
+## 6. Debug
 
-## 6. Improvements
+## 7. Improvements
 
-## 7. Bugs
+## 8. Bugs
